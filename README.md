@@ -7,7 +7,7 @@ Built in public as a 14-day challenge: one small feature per day.
 ## Features
 
 - [x] Save timestamped entries to a file
-- [ ] List all entries
+- [x] List all entries
 - [ ] Add tags to entries
 - [ ] Search and delete entries
 - [ ] Stats (total entries, streak, entries per tag)
@@ -40,7 +40,7 @@ python devlog.py search IndexError
 
 - [x] Day 1: `input()` and print
 - [x] Day 2: save entries to a file with the date
-- [ ] Day 3: functions (`add_entry`, `show_entries`)
+- [x] Day 3: functions (`add_entry`, `show_entries`)
 - [ ] Day 4: JSON storage
 - [ ] Day 5: `argparse` commands
 - [ ] Day 6: `search` and `delete`
