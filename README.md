@@ -1,0 +1,65 @@
+# devlog
+
+A simple Python command-line tool for logging the bugs you fix and what you learn from them.
+
+Built in public as a 14-day challenge: one small feature per day.
+
+## Features
+
+- [x] Save timestamped entries to a file
+- [ ] List all entries
+- [ ] Add tags to entries
+- [ ] Search and delete entries
+- [ ] Stats (total entries, streak, entries per tag)
+- [ ] Export to Markdown
+- [ ] Tests and CI
+
+## Usage
+
+```bash
+python devlog.py
+```
+
+Type your entry and it is saved to `save.txt` with the date and time.
+
+Planned usage:
+
+```bash
+python devlog.py add "fixed IndexError in search" --tag bug
+python devlog.py list
+python devlog.py search IndexError
+```
+
+## Requirements
+
+- Python 3.10+
+
+## Roadmap
+
+### Week 1: Core
+
+- [x] Day 1: `input()` and print
+- [x] Day 2: save entries to a file with the date
+- [ ] Day 3: functions (`add_entry`, `show_entries`)
+- [ ] Day 4: JSON storage
+- [ ] Day 5: `argparse` commands
+- [ ] Day 6: `search` and `delete`
+- [ ] Day 7: error handling
+
+### Week 2: Polish
+
+- [ ] Day 8: split into `cli.py` and `storage.py`
+- [ ] Day 9: `stats`
+- [ ] Day 10: `pytest` tests
+- [ ] Day 11: type hints and `black`
+- [ ] Day 12: export to Markdown
+- [ ] Day 13: GitHub Actions
+- [ ] Day 14: release `v0.1.0`
+
+## Contributing
+
+Suggestions and issues are welcome. This is a learning project, so feedback on the code is appreciated.
+
+## License
+
+MIT
