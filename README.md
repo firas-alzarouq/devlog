@@ -42,7 +42,7 @@ python devlog.py search IndexError
 - [x] Day 2: save entries to a file with the date
 - [x] Day 3: functions (`add_entry`, `show_entries`)
 - [x] Day 4: JSON storage
-- [ ] Day 5: `argparse` commands
+- [x] Day 5: `argparse` commands
 - [ ] Day 6: `search` and `delete`
 - [ ] Day 7: error handling
 
