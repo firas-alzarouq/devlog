@@ -25,9 +25,9 @@ Type your entry and it is saved to `save.txt` with the date and time.
 Planned usage:
 
 ```bash
-python devlog.py add "fixed IndexError in search" --tag bug
-python devlog.py list
-python devlog.py search IndexError
+python devlog.py --add "fixed IndexError in search" --tag bug
+python devlog.py --list
+python devlog.py --search IndexError
 ```
 
 ## Requirements
