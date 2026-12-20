@@ -9,7 +9,7 @@ Built in public as a 14-day challenge: one small feature per day.
 - [x] Save timestamped entries to a file
 - [x] List all entries
 - [x] Add tags to entries
-- [ ] Search and delete entries
+- [x] Search and delete entries
 - [ ] Stats (total entries, streak, entries per tag)
 - [ ] Export to Markdown
 - [ ] Tests and CI
@@ -28,6 +28,7 @@ Planned usage:
 python devlog.py --add "fixed IndexError in search" --tag bug
 python devlog.py --list
 python devlog.py --search IndexError
+python devlog.py --delete key_value
 ```
 
 ## Requirements
@@ -43,8 +44,8 @@ python devlog.py --search IndexError
 - [x] Day 3: functions (`add_entry`, `show_entries`)
 - [x] Day 4: JSON storage
 - [x] Day 5: `argparse` commands
-- [ ] Day 6: `search` and `delete`
-- [ ] Day 7: error handling
+- [x] Day 6: `search` and `delete`
+- [x] Day 7: error handling
 
 ### Week 2: Polish
 
