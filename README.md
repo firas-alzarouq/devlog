@@ -20,7 +20,7 @@ Built in public as a 14-day challenge: one small feature per day.
 python devlog.py
 ```
 
-Type your entry and it is saved to `save.txt` with the date and time.
+Type your entry and it is saved to `save.json` with the date and time.
 
 Planned usage:
 
@@ -49,7 +49,7 @@ python devlog.py --delete key_value
 
 ### Week 2: Polish
 
-- [ ] Day 8: split into `cli.py` and `storage.py`
+- [x] Day 8: split into `cli.py` and `storage.py`
 - [ ] Day 9: `stats`
 - [ ] Day 10: `pytest` tests
 - [ ] Day 11: type hints and `black`
