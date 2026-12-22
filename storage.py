@@ -1,5 +1,5 @@
 import json
-import datetime
+import datetime 
 from cli import parser_cli
 
 args = parser_cli()
@@ -69,3 +69,40 @@ def delete_line():
       return
      with open("save.json", "w") as f:
          f.writelines(keept)
+
+def total_entries():
+    print("total number of elements =" ,len(entries))
+
+
+time_list = []
+def calculate_streak():
+
+    streak = 0
+    for i in entries:
+        time_list.append(datetime.date.fromisoformat(i['time'][:10]))
+    streak = 1 if time_list else 0 
+    for t,b in zip(time_list[::-1],time_list[::-1][1:]):
+       if (t - b).days == 1:
+           streak = streak + 1
+       elif t == b :
+           continue
+       else:
+           break
+    print("current streak is ", streak)
+
+
+def entries_per_tag():
+    counts = {}
+    for i in entries:
+        tag = i["tag"]
+        counts[tag] = counts.get(tag, 0) + 1
+    
+    result = {tag: f"{count} times" for tag, count in counts.items()}
+    print(result)
+
+
+  
+
+
+
+
