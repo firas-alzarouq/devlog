@@ -10,7 +10,7 @@ Built in public as a 14-day challenge: one small feature per day.
 - [x] List all entries
 - [x] Add tags to entries
 - [x] Search and delete entries
-- [ ] Stats (total entries, streak, entries per tag)
+- [x] Stats (total entries, streak, entries per tag)
 - [ ] Export to Markdown
 - [ ] Tests and CI
 
@@ -26,9 +26,10 @@ Planned usage:
 
 ```bash
 python devlog.py --add "fixed IndexError in search" --tag bug
+python devlog.py --delete key_value
 python devlog.py --list
 python devlog.py --search IndexError
-python devlog.py --delete key_value
+python devlog.py --stats
 ```
 
 ## Requirements
@@ -50,7 +51,7 @@ python devlog.py --delete key_value
 ### Week 2: Polish
 
 - [x] Day 8: split into `cli.py` and `storage.py`
-- [ ] Day 9: `stats`
+- [x] Day 9: `stats`
 - [ ] Day 10: `pytest` tests
 - [ ] Day 11: type hints and `black`
 - [ ] Day 12: export to Markdown
