@@ -21,14 +21,14 @@ def load_entry():
          pass
 
  # add a new JSON entry to the file
-def add_entry():
-    entry = args.add
-    tag = args.tag
+def add_entry(entry = args.add,tag = args.tag):
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     entry_data = {"time":now,"text":entry,"tag":tag}
 
     with open("save.json","a") as f:
         f.write(f"{json.dumps(entry_data, ensure_ascii = False)}\n")
+
+    return entry_data
  
  
  # list all entries in the file
@@ -39,16 +39,19 @@ def show_entries():
 
 
  # search for a value in the JSON file (matches text or tag)
-def search_entry():
-     key_value = args.search
+def search_entry(key_value = args.search):
+     return_list = []
      for entry_ in entries:
          if entry_['text'] == key_value or entry_['tag'] == key_value:
-             print(entry_)
- 
- 
+            return_list.append(entry_)
+            print(entry_)
+     return return_list
+             
+             
  # delete every line whose text or tag matches the word passed after --delete
-def delete_line():
+def delete_line(k=args.delete):
      keept = []
+     deleted = []
      try:
       with open("save.json") as f:
              
@@ -61,7 +64,8 @@ def delete_line():
                   keept.append(line)
                   continue
                  
-                 if entry['text'] == args.delete or entry['tag'] == args.delete:
+                 if entry['text'] == k or entry['tag'] == k:
+                      deleted.append(line)
                       continue
                  
                  keept.append(line)
@@ -69,6 +73,7 @@ def delete_line():
       return
      with open("save.json", "w") as f:
          f.writelines(keept)
+     return deleted
 
 def total_entries():
     print("total number of elements =" ,len(entries))

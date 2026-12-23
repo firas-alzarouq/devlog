@@ -52,7 +52,7 @@ python devlog.py --stats
 
 - [x] Day 8: split into `cli.py` and `storage.py`
 - [x] Day 9: `stats`
-- [ ] Day 10: `pytest` tests
+- [x] Day 10: `pytest` tests
 - [ ] Day 11: type hints and `black`
 - [ ] Day 12: export to Markdown
 - [ ] Day 13: GitHub Actions
