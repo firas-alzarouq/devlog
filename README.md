@@ -11,7 +11,7 @@ Built in public as a 14-day challenge: one small feature per day.
 - [x] Add tags to entries
 - [x] Search and delete entries
 - [x] Stats (total entries, streak, entries per tag)
-- [ ] Export to Markdown
+- [x] Export to Markdown
 - [ ] Tests and CI
 
 ## Usage
@@ -53,8 +53,8 @@ python devlog.py --stats
 - [x] Day 8: split into `cli.py` and `storage.py`
 - [x] Day 9: `stats`
 - [x] Day 10: `pytest` tests
-- [ ] Day 11: type hints and `black`
-- [ ] Day 12: export to Markdown
+- [x] Day 11: type hints and `black`
+- [x] Day 12: export to Markdown
 - [ ] Day 13: GitHub Actions
 - [ ] Day 14: release `v0.1.0`
 
