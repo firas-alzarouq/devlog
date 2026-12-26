@@ -12,7 +12,7 @@ Built in public as a 14-day challenge: one small feature per day.
 - [x] Search and delete entries
 - [x] Stats (total entries, streak, entries per tag)
 - [x] Export to Markdown
-- [ ] Tests and CI
+- [x] Tests and CI
 
 ## Usage
 
@@ -55,7 +55,7 @@ python devlog.py --stats
 - [x] Day 10: `pytest` tests
 - [x] Day 11: type hints and `black`
 - [x] Day 12: export to Markdown
-- [ ] Day 13: GitHub Actions
+- [x] Day 13: GitHub Actions
 - [ ] Day 14: release `v0.1.0`
 
 ## Contributing
