@@ -6,35 +6,57 @@ Built in public as a 14-day challenge: one small feature per day.
 
 ## Features
 
-- [x] Save timestamped entries to a file
-- [x] List all entries
-- [x] Add tags to entries
-- [x] Search and delete entries
-- [x] Stats (total entries, streak, entries per tag)
-- [x] Export to Markdown
-- [x] Tests and CI
-
-## Usage
-
-```bash
-python devlog.py
-```
-
-Type your entry and it is saved to `save.json` with the date and time.
-
-Planned usage:
-
-```bash
-python devlog.py --add "fixed IndexError in search" --tag bug
-python devlog.py --delete key_value
-python devlog.py --list
-python devlog.py --search IndexError
-python devlog.py --stats
-```
+- Save timestamped entries to a JSON file
+- List all entries
+- Add tags to entries
+- Search and delete entries
+- Stats: total entries, streak, entries per tag
+- Export to Markdown
+- Tests and CI
 
 ## Requirements
 
 - Python 3.10+
+
+## Install
+
+```bash
+git clone https://github.com/firas-alzarouq/devlog.git
+cd devlog
+```
+
+## Usage
+
+| Command | What it does |
+|---|---|
+| `--add "text"` | Add a new entry |
+| `--tag name` | Tag the entry (use with `--add`) |
+| `--list` | Show all entries |
+| `--search word` | Search entries |
+| `--delete word` | Delete by a matching word |
+| `--stats` | Show streak, total and entries per tag |
+| `--export` | Export entry values to Markdown |
+| `--help` | Show help |
+
+Examples:
+
+```bash
+python devlog.py --add "fixed IndexError in search" --tag bug
+python devlog.py --list
+python devlog.py --search indexerror
+python devlog.py --delete indexerror
+python devlog.py --stats
+python devlog.py --export
+```
+
+Entries are saved to `save.json` with the date and time.
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
 
 ## Roadmap
 
@@ -56,7 +78,7 @@ python devlog.py --stats
 - [x] Day 11: type hints and `black`
 - [x] Day 12: export to Markdown
 - [x] Day 13: GitHub Actions
-- [ ] Day 14: release `v0.1.0`
+- [x] Day 14: release `v0.1.0`
 
 ## Contributing
 
@@ -64,4 +86,5 @@ Suggestions and issues are welcome. This is a learning project, so feedback on t
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
+
