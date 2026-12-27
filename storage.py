@@ -48,7 +48,7 @@ def search_entry(key_value : str |None = args.search) -> list[dict]:
 
 
 # delete every line whose text or tag matches the word passed after --delete
-def delete_line(k : str | None = args.delete) -> list[dict] | None:
+def delete_line(word : str | None = args.delete) -> list[dict] | None:
     keept = []
     deleted = []
     try:
@@ -63,7 +63,7 @@ def delete_line(k : str | None = args.delete) -> list[dict] | None:
                     keept.append(line)
                     continue
 
-                if entry_d["text"] == k or entry_d["tag"] == k:
+                if entry_d["text"] == word or entry_d["tag"] == word:
                     deleted.append(entry_d)
                     continue
 

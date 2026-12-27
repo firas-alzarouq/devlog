@@ -22,39 +22,38 @@ USAGE = (
     "  python3 devlog.py --count 'total number of elements'\n"
     "  python3 devlog.py --delete 'word'  (Note: deletes every entry whose text or tag is exactly this word)\n"
     "  python3 devlog.py --stats"
+    "  python3 devlog.py --export 'export to markdown file'"
 )
-
 
 def main() -> None:
 
-    # if --list was passed
-    if args.list:
-        show_entries(entries)
+    match args:
 
-    # elif --add was passed
-    elif args.add:
-        add_entry()
+        case object(list=True):
+             show_entries(entries)
 
-    # elif --search was passed
-    elif args.search:
-        search_list = search_entry()
-        for i in search_list:
-            print(i)
+        case object(add=str(text), tag=tag):
+            add_entry(text,tag)
 
-    elif args.delete:
-        delete_line()
+        case object(search=str(word), tag=tag):
+            search_list = search_entry(word)
+            for item in search_list:
+                print(item)
 
-    elif args.stats:
-        calculate_streak(entries)
-        total_entries(entries)
-        entries_per_tag(entries)
+        case object(delete=str(word), tag=tag):
+            delete_line(word)
 
-    elif args.export:
-        export_to_markdown(entries)
+        case object(stats=True):
+            calculate_streak(entries)
+            total_entries(entries)
+            entries_per_tag(entries)     
+        
+        case object(export=True):
+            export_to_markdown(entries)
 
-    # if devlog.py is run without any argument, show the usage help on the screen
-    else:
-        print(USAGE)
+        case _:
+            print(USAGE)
+
 
 
 if __name__ == "__main__":
