@@ -27,33 +27,32 @@ USAGE = (
 
 def main() -> None:
 
-    match args:
+    match vars(args):
 
-        case object(list=True):
+        case {"list":True}:
              show_entries(entries)
 
-        case object(add=str(text), tag=tag):
+        case {"add":str(text), "tag":tag}:
             add_entry(text,tag)
 
-        case object(search=str(word), tag=tag):
+        case {"search":str(word), "tag":tag}:
             search_list = search_entry(word)
             for item in search_list:
                 print(item)
 
-        case object(delete=str(word), tag=tag):
+        case {"delete":str(word), "tag":tag}:
             delete_line(word)
 
-        case object(stats=True):
+        case {"stats":True}:
             calculate_streak(entries)
             total_entries(entries)
             entries_per_tag(entries)     
         
-        case object(export=True):
+        case {"export":True}:
             export_to_markdown(entries)
 
         case _:
             print(USAGE)
-
 
 
 if __name__ == "__main__":

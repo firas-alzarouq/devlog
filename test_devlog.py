@@ -1,7 +1,18 @@
-from storage import  add_entry,search_entry,load_entry,delete_line
+import os
+import storage
+from storage import(
+  add_entry,
+  search_entry,
+  load_entry,
+  delete_line
+)
 
 
 def main() -> None:
+
+    storage.SAVE_FILE= "test.json"
+    if os.path.exists("test.json"):
+        os.remove("test.json")
 
     # test add_entry
     result = add_entry("hello", "it works fine")
@@ -15,6 +26,8 @@ def main() -> None:
     result3 = add_entry("__", "__")
     assert result3["text"] == "__"
     assert result3["tag"] == "__"
+
+    assert len(load_entry()) == 3
     print("adding test passed")
 
     # test search_entry
@@ -22,6 +35,7 @@ def main() -> None:
 
     search0 = search_entry("hello")
     for i in search0:
+        assert len(search0) == 1
         assert i["text"] == "hello"
     print("search test passed")
 
@@ -33,8 +47,14 @@ def main() -> None:
 
     print("deleting the following lines")
     for d in deleted:
+        assert len(d) == 1
         print(d)
+
+    assert load_entry() == []
     print("deleted test is passed")
+
+
+    os.remove("test.json")
 
 if __name__ == "__main__":
     main()
